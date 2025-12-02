@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海南雁锋网络科技 - 数字化转型专家</title>
+  <!-- 引入外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <!-- 配置Tailwind CSS -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0f4c81', // Changed to Classic Blue
+            secondary: '#f5a623', // Changed to Vibrant Orange
+            accent: '#20b2aa', // Changed to Light Sea Green
+            dark: '#1a202c',
+            'dark-light': '#4a5568',
+            'gray-light': '#a0aec0',
+            'gray-ultralight': '#f7fafc'
+          },
+          fontFamily: {
+            sans: ['Helvetica Neue', 'Arial', 'sans-serif'],
+            serif: ['Georgia', 'serif']
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.8s ease-out forwards',
+            'slide-up': 'slideUp 0.8s ease-out forwards'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' }
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(30px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      }
+      .bg-gradient-primary {
+        background: linear-gradient(135deg, #0f4c81 0%, #20b2aa 100%);
+      }
+      .bg-glass {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+      }
+      .transition-custom {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+  </style>
+  <!-- 基础样式 -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    
+    .section-padding {
+      padding-top: clamp(3rem, 6vw, 5rem);
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+    }
+    
+    /* Updated Card Style: Sharper and cleaner */
+    .card-sharp {
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      border-bottom: 3px solid transparent;
+    }
+    
+    .card-sharp:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      border-bottom-color: #f5a623;
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #0f4c81;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .hero-bg {
+      background-image: linear-gradient(rgba(15, 76, 129, 0.85), rgba(15, 76, 129, 0.7)), url('https://picsum.photos/id/180/1920/1080');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body class="font-sans text-dark bg-white overflow-x-hidden">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white shadow-md">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-3">
+          <img src="https://placehold.co/100x100/0f4c81/ffffff?text=YF" alt="海南雁锋Logo" class="w-10 h-10 rounded object-cover">
+          <div class="flex flex-col">
+            <span class="text-xl font-bold text-primary leading-none">海南雁锋</span>
+            <span class="text-xs text-gray-500 tracking-wider">HAINAN YANFENG</span>
+          </div>
+        </a>
+        
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="nav-link active text-dark font-bold hover:text-primary transition-colors">首页</a>
+          <a href="#about" class="nav-link text-dark-light font-medium hover:text-primary transition-colors">关于我们</a>
+          <a href="#services" class="nav-link text-dark-light font-medium hover:text-primary transition-colors">核心服务</a>
+          <a href="#solutions" class="nav-link text-dark-light font-medium hover:text-primary transition-colors">解决方案</a>
+          <a href="#cases" class="nav-link text-dark-light font-medium hover:text-primary transition-colors">成功案例</a>
+          <a href="#contact" class="nav-link text-dark-light font-medium hover:text-primary transition-colors">联系我们</a>
+        </nav>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-primary text-2xl">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-ultralight">
+      <div class="container mx-auto px-4 py-3 space-y-3">
+        <a href="#home" class="block py-2 text-dark font-medium">首页</a>
+        <a href="#about" class="block py-2 text-dark-light font-medium">关于我们</a>
+        <a href="#services" class="block py-2 text-dark-light font-medium">核心服务</a>
+        <a href="#solutions" class="block py-2 text-dark-light font-medium">解决方案</a>
+        <a href="#cases" class="block py-2 text-dark-light font-medium">成功案例</a>
+        <a href="#contact" class="block py-2 text-dark-light font-medium">联系我们</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 英雄区域 -->
+    <section id="home" class="hero-bg pt-32 pb-20 md:pt-48 md:pb-32">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center">
+          <div class="w-full md:w-2/3 text-left">
+            <div class="inline-block px-3 py-1 bg-secondary text-white text-sm font-bold mb-4 rounded-sm animate-fade-in">
+              数字化转型专家
+            </div>
+            <h1 class="text-[clamp(2.5rem,5vw,4.5rem)] font-bold text-white leading-tight mb-6 opacity-0 animate-slide-up" style="animation-delay: 0.2s;">
+              以科技驱动 <br><span class="text-secondary">商业价值</span> 新增长
+            </h1>
+            <p class="text-[clamp(1rem,1.5vw,1.25rem)] text-gray-100 mb-10 max-w-xl opacity-0 animate-slide-up" style="animation-delay: 0.4s;">
+              海南雁锋网络科技有限公司致力于为企业提供全栈式数字化解决方案，从战略规划到落地实施，助您在数字经济时代抢占先机。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 opacity-0 animate-slide-up" style="animation-delay: 0.6s;">
+              <a href="#contact" class="px-8 py-4 bg-secondary text-white rounded-sm font-bold text-lg hover:bg-secondary/90 transition-all transform hover:-translate-y-1 shadow-lg text-center">
+                立即咨询
+              </a>
+              <a href="#services" class="px-8 py-4 bg-transparent border-2 border-white text-white rounded-sm font-bold text-lg hover:bg-white hover:text-primary transition-all text-center">
+                探索服务
+              </a>
+            </div>
+          </div>
+          <!-- 右侧留空或放图 -->
+        </div>
+        
+        <!-- 统计数据 - 移到底部条 -->
+        <div class="absolute bottom-0 left-0 w-full bg-dark/80 backdrop-blur-sm py-6 border-t border-white/10 hidden md:block">
+          <div class="container mx-auto px-4">
+            <div class="grid grid-cols-4 gap-8 divide-x divide-white/20">
+              <div class="text-center">
+                <div class="text-3xl font-bold text-white">500+</div>
+                <div class="text-gray-400 text-sm uppercase tracking-wider">成功案例</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-white">100+</div>
+                <div class="text-gray-400 text-sm uppercase tracking-wider">企业客户</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-white">98%</div>
+                <div class="text-gray-400 text-sm uppercase tracking-wider">客户满意度</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-white">10+</div>
+                <div class="text-gray-400 text-sm uppercase tracking-wider">行业覆盖</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="section-padding bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row items-center gap-16">
+          <div class="lg:w-1/2 order-2 lg:order-1">
+            <h2 class="text-secondary font-bold uppercase tracking-widest mb-2">关于我们</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-dark mb-6">海南雁锋网络科技有限公司</h3>
+            <p class="text-dark-light mb-6 text-lg leading-relaxed">
+              坐落于美丽的三亚，海南雁锋是一家专注于企业数字化转型的高新技术企业。我们不仅仅是技术提供商，更是您值得信赖的商业合作伙伴。
+            </p>
+            <p class="text-dark-light mb-8 text-lg leading-relaxed">
+              公司地址位于海南省三亚市吉阳区吉阳迎宾路468号一山湖小区海螺岭路2-03-2号商铺。我们拥有一支充满激情与创造力的团队，凭借深厚的技术积累和敏锐的市场洞察，为各行业客户量身定制数字化解决方案。
+            </p>
+            
+            <div class="grid grid-cols-2 gap-6">
+              <div class="border-l-4 border-primary pl-4">
+                <h4 class="font-bold text-dark text-lg">专业团队</h4>
+                <p class="text-sm text-gray-500 mt-1">资深架构师与行业专家</p>
+              </div>
+              <div class="border-l-4 border-secondary pl-4">
+                <h4 class="font-bold text-dark text-lg">技术创新</h4>
+                <p class="text-sm text-gray-500 mt-1">前沿技术栈驱动业务</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="lg:w-1/2 order-1 lg:order-2">
+            <div class="relative">
+              <div class="absolute -top-4 -left-4 w-24 h-24 bg-secondary/20 z-0"></div>
+              <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/20 z-0"></div>
+              <img src="https://picsum.photos/id/3/600/400" alt="海南雁锋公司环境" class="relative z-10 w-full h-auto rounded shadow-2xl">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心服务 -->
+    <section id="services" class="section-padding bg-gray-ultralight">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">核心服务体系</h2>
+          <div class="w-16 h-1 bg-secondary mx-auto"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 服务卡片1 -->
+          <div class="bg-white p-8 card-sharp shadow-sm border border-gray-100">
+            <div class="w-14 h-14 bg-primary text-white rounded flex items-center justify-center text-2xl mb-6">
+              <i class="fa fa-code"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-3">企业数字化平台</h3>
+            <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+              定制化开发企业官网、电商平台、CRM、ERP等核心业务系统，助力流程再造。
+            </p>
+            <a href="#contact" class="text-primary font-bold text-sm hover:text-secondary transition-colors">了解更多 &rarr;</a>
+          </div>
+          
+          <!-- 服务卡片2 -->
+          <div class="bg-white p-8 card-sharp shadow-sm border border-gray-100">
+            <div class="w-14 h-14 bg-secondary text-white rounded flex items-center justify-center text-2xl mb-6">
+              <i class="fa fa-database"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-3">数据智能分析</h3>
+            <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+              挖掘数据价值，提供BI报表、大数据分析及可视化大屏服务，辅助科学决策。
+            </p>
+            <a href="#contact" class="text-primary font-bold text-sm hover:text-secondary transition-colors">了解更多 &rarr;</a>
+          </div>
+          
+          <!-- 服务卡片3 -->
+          <div class="bg-white p-8 card-sharp shadow-sm border border-gray-100">
+            <div class="w-14 h-14 bg-dark text-white rounded flex items-center justify-center text-2xl mb-6">
+              <i class="fa fa-cloud"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-3">云原生与DevOps</h3>
+            <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+              云架构咨询、迁移上云、容器化改造及CI/CD流水线搭建，提升交付效率。
+            </p>
+            <a href="#contact" class="text-primary font-bold text-sm hover:text-secondary transition-colors">了解更多 &rarr;</a>
+          </div>
+          
+          <!-- 服务卡片4 -->
+          <div class="bg-white p-8 card-sharp shadow-sm border border-gray-100">
+            <div class="w-14 h-14 bg-primary text-white rounded flex items-center justify-center text-2xl mb-6">
+              <i class="fa fa-mobile"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-3">移动端应用开发</h3>
+            <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+              iOS/Android原生开发、微信小程序、H5应用，打造极致移动端体验。
+            </p>
+            <a href="#contact" class="text-primary font-bold text-sm hover:text-secondary transition-colors">了解更多 &rarr;</a>
+          </div>
+          
+          <!-- 服务卡片5 -->
+          <div class="bg-white p-8 card-sharp shadow-sm border border-gray-100">
+            <div class="w-14 h-14 bg-secondary text-white rounded flex items-center justify-center text-2xl mb-6">
+              <i class="fa fa-shield"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-3">网络安全服务</h3>
+            <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+              等保合规咨询、渗透测试、安全加固，全方位守护企业数字资产安全。
+            </p>
+            <a href="#contact" class="text-primary font-bold text-sm hover:text-secondary transition-colors">了解更多 &rarr;</a>
+          </div>
+          
+          <!-- 服务卡片6 -->
+          <div class="bg-white p-8 card-sharp shadow-sm border border-gray-100">
+            <div class="w-14 h-14 bg-dark text-white rounded flex items-center justify-center text-2xl mb-6">
+              <i class="fa fa-lightbulb-o"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-3">IT战略咨询</h3>
+            <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+              结合行业趋势与企业现状，制定切实可行的数字化转型路线图与IT规划。
+            </p>
+            <a href="#contact" class="text-primary font-bold text-sm hover:text-secondary transition-colors">了解更多 &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 解决方案 -->
+    <section id="solutions" class="section-padding bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+          <div>
+            <h2 class="text-secondary font-bold uppercase tracking-widest mb-2">解决方案</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-dark">赋能行业创新</h3>
+          </div>
+          <a href="#contact" class="hidden md:inline-block px-6 py-3 border border-primary text-primary font-medium hover:bg-primary hover:text-white transition-colors rounded-sm">
+            获取定制方案
+          </a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- 解决方案1 -->
+          <div class="group relative overflow-hidden rounded-lg shadow-lg h-64 md:h-80">
+            <img src="https://picsum.photos/id/20/800/600" alt="智能制造" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col justify-end p-8">
+              <h3 class="text-2xl font-bold text-white mb-2">智能制造解决方案</h3>
+              <p class="text-gray-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                整合IoT与MES系统，实现生产透明化、管理精细化。
+              </p>
+              <span class="text-secondary font-bold text-sm uppercase tracking-wider">了解更多 <i class="fa fa-arrow-right ml-1"></i></span>
+            </div>
+          </div>
+          
+          <!-- 解决方案2 -->
+          <div class="group relative overflow-hidden rounded-lg shadow-lg h-64 md:h-80">
+            <img src="https://picsum.photos/id/48/800/600" alt="智慧零售" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col justify-end p-8">
+              <h3 class="text-2xl font-bold text-white mb-2">智慧零售解决方案</h3>
+              <p class="text-gray-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                全渠道营销闭环，会员精准画像，提升复购率。
+              </p>
+              <span class="text-secondary font-bold text-sm uppercase tracking-wider">了解更多 <i class="fa fa-arrow-right ml-1"></i></span>
+            </div>
+          </div>
+          
+          <!-- 解决方案3 -->
+          <div class="group relative overflow-hidden rounded-lg shadow-lg h-64 md:h-80">
+            <img src="https://picsum.photos/id/26/800/600" alt="金融科技" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col justify-end p-8">
+              <h3 class="text-2xl font-bold text-white mb-2">金融科技解决方案</h3>
+              <p class="text-gray-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                智能风控、移动展业，保障资金安全，提升服务效率。
+              </p>
+              <span class="text-secondary font-bold text-sm uppercase tracking-wider">了解更多 <i class="fa fa-arrow-right ml-1"></i></span>
+            </div>
+          </div>
+          
+          <!-- 解决方案4 -->
+          <div class="group relative overflow-hidden rounded-lg shadow-lg h-64 md:h-80">
+            <img src="https://picsum.photos/id/28/800/600" alt="智慧医疗" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col justify-end p-8">
+              <h3 class="text-2xl font-bold text-white mb-2">智慧医疗解决方案</h3>
+              <p class="text-gray-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                互联网医院建设、医疗数据互联互通，优化就医体验。
+              </p>
+              <span class="text-secondary font-bold text-sm uppercase tracking-wider">了解更多 <i class="fa fa-arrow-right ml-1"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 成功案例 -->
+    <section id="cases" class="section-padding bg-dark text-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">客户成功案例</h2>
+          <p class="text-gray-400">见证数字化转型的力量</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white/5 p-6 rounded border border-white/10 hover:bg-white/10 transition-colors">
+            <div class="text-secondary text-4xl mb-4"><i class="fa fa-quote-left"></i></div>
+            <p class="text-gray-300 mb-6 italic">"海南雁锋的团队非常专业，帮助我们重构了核心业务系统，效率提升显著。"</p>
+            <div class="flex items-center">
+              <div class="w-10 h-10 bg-gray-500 rounded-full mr-3"></div>
+              <div>
+                <div class="font-bold">某制造企业</div>
+                <div class="text-xs text-gray-400">CTO</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white/5 p-6 rounded border border-white/10 hover:bg-white/10 transition-colors">
+            <div class="text-secondary text-4xl mb-4"><i class="fa fa-quote-left"></i></div>
+            <p class="text-gray-300 mb-6 italic">"全渠道零售方案落地后，我们的线上销售额在三个月内增长了50%。"</p>
+            <div class="flex items-center">
+              <div class="w-10 h-10 bg-gray-500 rounded-full mr-3"></div>
+              <div>
+                <div class="font-bold">某连锁品牌</div>
+                <div class="text-xs text-gray-400">运营总监</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white/5 p-6 rounded border border-white/10 hover:bg-white/10 transition-colors">
+            <div class="text-secondary text-4xl mb-4"><i class="fa fa-quote-left"></i></div>
+            <p class="text-gray-300 mb-6 italic">"专业的安全服务让我们在数字化转型的过程中没有后顾之忧。"</p>
+            <div class="flex items-center">
+              <div class="w-10 h-10 bg-gray-500 rounded-full mr-3"></div>
+              <div>
+                <div class="font-bold">某金融机构</div>
+                <div class="text-xs text-gray-400">安全负责人</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技术实力 -->
+    <section class="section-padding bg-gray-ultralight">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-dark mb-4">技术实力</h2>
+          <p class="text-dark-light text-lg">以先进技术为支撑，赋能企业数字化转型</p>
+          <div class="w-20 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h3 class="text-2xl font-bold text-dark mb-6">核心技术能力</h3>
+            <p class="text-dark-light mb-8 text-lg leading-relaxed">
+              我们拥有一支由资深技术专家组成的研发团队，掌握前沿技术栈，能够为企业提供从咨询、设计、开发到实施的全流程数字化转型服务。
+            </p>
+            
+            <div class="grid grid-cols-2 gap-6 mb-8">
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                  <i class="fa fa-html5 text-xl"></i>
+                </div>
+                <span class="font-medium text-dark">前端开发</span>
+              </div>
+              
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                  <i class="fa fa-server text-xl"></i>
+                </div>
+                <span class="font-medium text-dark">后端开发</span>
+              </div>
+              
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                  <i class="fa fa-database text-xl"></i>
+                </div>
+                <span class="font-medium text-dark">数据库技术</span>
+              </div>
+              
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                  <i class="fa fa-cloud text-xl"></i>
+                </div>
+                <span class="font-medium text-dark">云计算</span>
+              </div>
+              
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                  <i class="fa fa-brain text-xl"></i>
+                </div>
+                <span class="font-medium text-dark">人工智能</span>
+              </div>
+              
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                  <i class="fa fa-mobile text-xl"></i>
+                </div>
+                <span class="font-medium text-dark">移动开发</span>
+              </div>
+              
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                  <i class="fa fa-shield text-xl"></i>
+                </div>
+                <span class="font-medium text-dark">网络安全</span>
+              </div>
+              
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                  <i class="fa fa-line-chart text-xl"></i>
+                </div>
+                <span class="font-medium text-dark">数据分析</span>
+              </div>
+            </div>
+            
+            <a href="#contact" class="inline-flex items-center px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-custom shadow-lg hover:shadow-primary/20">
+              技术咨询 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+          
+          <div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg">
+              <h4 class="text-xl font-bold text-dark mb-6 text-center">技术栈占比</h4>
+              <canvas id="techChart" height="300"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="section-padding bg-gray-ultralight">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded shadow-xl overflow-hidden flex flex-col lg:flex-row">
+          <div class="lg:w-5/12 bg-primary p-10 text-white flex flex-col justify-between">
+            <div>
+              <h3 class="text-2xl font-bold mb-6">联系信息</h3>
+              <p class="text-blue-100 mb-8">填写表单或通过以下方式直接联系我们，开启您的数字化转型之旅。</p>
+              
+              <div class="space-y-6">
+                <div class="flex items-start">
+                  <i class="fa fa-map-marker mt-1 mr-4 text-secondary text-xl"></i>
+                  <span>海南省三亚市吉阳区吉阳迎宾路468号一山湖小区海螺岭路2-03-2号商铺</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fa fa-phone mr-4 text-secondary text-xl"></i>
+                  <span>18188268770</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fa fa-envelope mr-4 text-secondary text-xl"></i>
+                  <span>dev@hainanyanfeng.asia</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-10">
+              <div class="flex space-x-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors"><i class="fa fa-weixin"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors"><i class="fa fa-weibo"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors"><i class="fa fa-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="lg:w-7/12 p-10">
+            <form class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                  <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">电话</label>
+                  <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">需求描述</label>
+                <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"></textarea>
+              </div>
+              <div class="flex items-center">
+                <input type="checkbox" id="agreement" class="w-4 h-4 text-primary focus:ring-primary border-gray-ultralight rounded">
+                <label for="agreement" class="ml-2 text-dark-light text-sm">
+                  我已阅读并同意<a href="#" class="text-primary hover:underline">《服务条款》</a>和<a href="#" class="text-primary hover:underline">《隐私政策》</a>
+                </label>
+              </div>
+              <button type="submit" class="px-6 py-3 bg-primary text-white font-bold rounded hover:bg-primary/90 transition-colors shadow-lg">
+                发送消息
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white pt-16 pb-8 border-t border-gray-800">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <img src="https://placehold.co/60x60/0f4c81/ffffff?text=YF" alt="海南雁锋Logo" class="w-10 h-10 rounded object-cover">
+            <span class="text-xl font-bold text-white">海南雁锋</span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">
+            海南雁锋网络科技有限公司<br>
+            专注企业数字化转型，提供全方位数字化解决方案。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-primary transition-custom">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-primary transition-custom">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-primary transition-custom">
+              <i class="fa fa-linkedin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-primary transition-custom">
+              <i class="fa fa-github"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6 text-white">核心服务</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition-custom">企业数字化平台建设</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">数据智能与分析</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">云服务与DevOps</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">移动应用开发</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">网络安全服务</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">数字化转型咨询</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6 text-white">行业方案</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition-custom">制造业解决方案</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">零售业解决方案</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">金融行业解决方案</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">医疗健康解决方案</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">政府机构解决方案</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6 text-white">联系我们</h4>
+          <ul class="space-y-4 text-sm text-gray-400">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-secondary mt-1 mr-3"></i>
+              <span>海南省三亚市吉阳区吉阳迎宾路468号一山湖小区海螺岭路2-03-2号商铺</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-phone text-secondary mr-3"></i>
+              <span>18188268770</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-envelope text-secondary mr-3"></i>
+              <span>dev@hainanyanfeng.asia</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8 text-center md:text-left">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-500 text-sm mb-4 md:mb-0">
+            &copy; 2025 海南雁锋网络科技有限公司. All rights reserved.
+          </p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-500 hover:text-gray-400 text-sm transition-custom">隐私政策</a>
+            <a href="#" class="text-gray-500 hover:text-gray-400 text-sm transition-custom">服务条款</a>
+            <a href="#" class="text-gray-500 hover:text-gray-400 text-sm transition-custom">法律声明</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-primary/90">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+    
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 100) {
+        navbar.classList.add('shadow-md');
+        backToTop.classList.add('opacity-100', 'visible');
+      } else {
+        navbar.classList.remove('shadow-md');
+        backToTop.classList.add('opacity-0', 'invisible');
+        backToTop.classList.remove('opacity-100', 'visible');
+      }
+      
+      // 导航链接激活状态
+      const sections = document.querySelectorAll('section[id]');
+      let currentSection = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.offsetHeight;
+        
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+      
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+    
+    // 回到顶部功能
+    backToTop.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuToggle.querySelector('i');
+      if (icon.classList.contains('fa-bars')) {
+        icon.classList.replace('fa-bars', 'fa-times');
+      } else {
+        icon.classList.replace('fa-times', 'fa-bars');
+      }
+    });
+    
+    // 移动端菜单点击关闭
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', function() {
+        mobileMenu.classList.add('hidden');
+        menuToggle.querySelector('i').classList.replace('fa-times', 'fa-bars');
+      });
+    });
+    
+    // 技术栈占比图表
+    window.addEventListener('load', function() {
+      const ctx = document.getElementById('techChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Java', 'Python', 'JavaScript/TypeScript', 'Go', 'PHP', '其他'],
+          datasets: [{
+            data: [30, 20, 25, 10, 8, 7],
+            backgroundColor: [
+              '#0f4c81',
+              '#f5a623',
+              '#20b2aa',
+              '#F7BA1E',
+              '#F56C6C',
+              '#86909C'
+            ],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                padding: 20,
+                font: {
+                  size: 12
+                }
+              }
+            }
+          },
+          cutout: '65%'
+        }
+      });
+    });
+    
+    // 表单提交处理
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // 简单表单验证
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+      const agreement = document.getElementById('agreement').checked;
+      
+      if (!name || !phone || !email || !agreement) {
+        alert('请填写完整信息并同意服务条款');
+        return;
+      }
+      
+      // 模拟表单提交
+      alert('咨询提交成功！我们将尽快与您联系');
+      this.reset();
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          const navbarHeight = document.getElementById('navbar').offsetHeight;
+          const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // 元素进入视口时的动画
+    const animateOnScroll = function() {
+      const elements = document.querySelectorAll('.card-sharp');
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (elementPosition < windowHeight - 100) {
+          element.classList.add('animate-fade-in');
+        }
+      });
+    };
+    
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+  </script>
+</body>
+</html>
